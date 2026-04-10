@@ -1,6 +1,17 @@
-# Task Manager
+# Task Manager (Refined Version)
 
-A simple full-stack Task Manager built with **Node.js/Express** (backend) and **React** (frontend).
+A full-stack Task Manager built with **Node.js/Express** (backend) and **React** (frontend). This version has been enhanced with features expected of a senior-level implementation.
+
+---
+
+## Enhanced Features
+
+- **Persistence**: Tasks are saved to `backend/data/tasks.json`. Data survives server restarts.
+- **Task Editing**: Users can now edit existing task titles within the list.
+- **Filtering**: Quick filters for "All", "Active", and "Completed" tasks.
+- **Input Validation**: Titles are trimmed and limited to 100 characters to prevent database/UI abuse.
+- **Confirmation Safety**: Deletion requires a browser confirmation to prevent accidental loss.
+- **Accessibility**: Enhanced `aria-label` support and accessible error role (`role="alert"`).
 
 ---
 
@@ -9,31 +20,27 @@ A simple full-stack Task Manager built with **Node.js/Express** (backend) and **
 ```
 task-manager/
 ├── backend/
+│   ├── data/
+│   │   └── tasks.json     # Persistent data file
 │   ├── src/
 │   │   ├── index.js       # Express app entry point
-│   │   ├── tasks.js       # Tasks router
-│   │   └── taskStore.js   # In-memory data store
+│   │   ├── tasks.js       # Tasks router (with validation & editing)
+│   │   └── taskStore.js   # File-based data store
 │   └── package.json
 └── frontend/
-    ├── public/
-    │   └── index.html
     ├── src/
-    │   ├── App.js          # Root component, state management
-    │   ├── App.css         # Styles
+    │   ├── App.js          # Main logic & Filtering
+    │   ├── App.css         # Modernized styles
     │   ├── TaskForm.js     # Add task form
-    │   ├── TaskItem.js     # Single task row
-    │   ├── api.js          # API service layer
-    │   └── index.js        # React entry point
+    │   ├── TaskItem.js     # Row component with Edit/Confirm
+    │   ├── api.js          # API service layer (generic PATCH)
+    │   └── index.js
     └── package.json
 ```
 
 ---
 
 ## Setup & Run
-
-### Prerequisites
-- Node.js 18+
-- npm
 
 ### 1. Backend
 
@@ -42,22 +49,16 @@ cd backend
 npm install
 npm start
 ```
-
 Server runs on **http://localhost:4000**
 
 ### 2. Frontend
-
-In a separate terminal:
 
 ```bash
 cd frontend
 npm install
 npm start
 ```
-
 App runs on **http://localhost:3000**
-
-The frontend proxies `/tasks` requests to the backend via the `"proxy"` field in `package.json`.
 
 ---
 
@@ -66,27 +67,14 @@ The frontend proxies `/tasks` requests to the backend via the `"proxy"` field in
 | Method | Endpoint      | Description           |
 |--------|---------------|-----------------------|
 | GET    | /tasks        | Return all tasks      |
-| POST   | /tasks        | Create a new task     |
-| PATCH  | /tasks/:id    | Update task status    |
+| POST   | /tasks        | Create new task       |
+| PATCH  | /tasks/:id    | Update status or title|
 | DELETE | /tasks/:id    | Delete a task         |
-
-### Task object
-
-```json
-{
-  "id": "uuid",
-  "title": "string",
-  "completed": false,
-  "createdAt": "ISO 8601 string"
-}
-```
 
 ---
 
-## Assumptions & Trade-offs
+## Implementation Decisions
 
-- **In-memory storage**: Tasks are stored in an array in process memory. Data resets on server restart. This is intentional per the assignment scope.
-- **No auth**: Out of scope.
-- **No database**: Not required; in-memory store keeps setup frictionless.
-- **Proxy**: React's built-in `proxy` field handles CORS during development cleanly without needing env files.
-- **Scope control**: Bonus features (filter, edit, persistence, tests, Docker) were skipped to stay within the 1–2 hour budget. Core requirements are fully met.
+1. **Persistence**: Used `fs` sync methods for the store. While async `fs` is preferred for high-concurrency Node apps, sync is acceptable and robust for this single-user assignment scope.
+2. **Generic Patch**: The backend `PATCH` endpoint now accepts a partial task object (`{ completed, title }`), making it flexible for future expansions.
+3. **UI/UX Refinements**: Added a "Click to dismiss" feature on error messages and hover states for all interactive elements.

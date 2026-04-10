@@ -16,7 +16,7 @@ async function request(url, options = {}) {
 export const api = {
   getTasks: () => request(BASE),
   createTask: (title) => request(BASE, { method: "POST", body: JSON.stringify({ title }) }),
-  updateTask: (id, completed) =>
-    request(`${BASE}/${id}`, { method: "PATCH", body: JSON.stringify({ completed }) }),
+  updateTask: (id, updates) =>
+    request(`${BASE}/${id}`, { method: "PATCH", body: JSON.stringify(updates) }),
   deleteTask: (id) => request(`${BASE}/${id}`, { method: "DELETE" }),
 };
