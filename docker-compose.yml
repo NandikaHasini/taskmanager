@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: taskmanager-backend
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend/data:/app/data
+    environment:
+      - PORT=4000
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: taskmanager-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://backend:4000
+    depends_on:
+      - backend
+    restart: unless-stopped
+    # Use a mapped volume to allow live code updates on host if desired:
+    # volumes:
+    #   - ./frontend/src:/app/src

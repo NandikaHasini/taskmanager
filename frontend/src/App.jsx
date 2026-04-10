@@ -15,7 +15,7 @@ export default function App() {
     api
       .getTasks()
       .then(setTasks)
-      .catch(() => setError("Failed to synchronize with server. Please check your connection."))
+      .catch((err) => setError(`Sync Error: ${err.message}`))
       .finally(() => setLoading(false));
   }, []);
 

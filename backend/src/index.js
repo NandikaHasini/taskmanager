@@ -36,6 +36,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`\x1b[36m%s\x1b[0m`, `🚀 Server ready at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\x1b[36m%s\x1b[0m`, `🚀 Server ready at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

@@ -24,6 +24,7 @@ export function TaskForm({ onAdd, disabled }) {
         onChange={(e) => setTitle(e.target.value)}
         disabled={disabled}
         aria-label="Task title"
+        maxLength="100"
       />
       <button type="submit" disabled={disabled}>
         Add

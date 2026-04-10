@@ -61,6 +61,7 @@ export function TaskItem({ task, onUpdate, onDelete }) {
             onKeyDown={handleKeyDown}
             onBlur={handleSave}
             placeholder="Edit task..."
+            maxLength="100"
           />
           <div className="task-actions">
             <button 
